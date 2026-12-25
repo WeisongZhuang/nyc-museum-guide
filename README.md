@@ -6,6 +6,8 @@
 
 [**打开网站**](https://weisongzhuang.github.io/nyc-museum-guide/) · [English site](https://weisongzhuang.github.io/nyc-museum-guide/?lang=en) · [English README](README.en.md)
 
+作者 [Weisong Zhuang](https://github.com/WeisongZhuang)
+
 </div>
 
 ![在大都会里连着逛 9 个厅的路线](docs/wide.jpg)
@@ -86,6 +88,12 @@ python3 tests/test_site.py
 - **步行时间**是估算，还没有在馆内实地验证。
 - **中文作品名**大多是参考译名，不是馆方官方译名。
 - **作品图片**都是 1917 年以前的作品，来自网上公开的图片集。
+
+## 作者
+
+**Weisong Zhuang** · [@WeisongZhuang](https://github.com/WeisongZhuang)
+
+构思、需求和产品方向。代码在 Claude 协助下完成。
 
 ## 许可证
 

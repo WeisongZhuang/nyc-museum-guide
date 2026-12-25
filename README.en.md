@@ -6,6 +6,8 @@
 
 [**Open the site**](https://weisongzhuang.github.io/nyc-museum-guide/?lang=en) · [中文说明](README.md)
 
+By [Weisong Zhuang](https://github.com/WeisongZhuang)
+
 </div>
 
 It is easy to get lost in these two museums. This site shows what is in each gallery, then walks you there step by step.
@@ -56,6 +58,12 @@ Doorways, stairs and elevators form a graph, and Dijkstra's algorithm finds the 
 - **Hours** were checked on December 24, 2026. See [The Met](https://www.metmuseum.org/plan-your-visit) and [MoMA](https://www.moma.org/visit/) before you go.
 - **Walking times** are estimates and have not been checked on site.
 - **Images** show works made before 1917 and come from publicly available image collections.
+
+## Author
+
+**Weisong Zhuang** · [@WeisongZhuang](https://github.com/WeisongZhuang)
+
+Concept, requirements and product direction. Code written with help from Claude.
 
 ## License
 
