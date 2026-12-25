@@ -53,7 +53,7 @@ python3 -m http.server 8000
 
 1. 改 `src/` 里的文件
 2. 运行 `python3 build.py`，重新生成 `index.html`
-3. 把 `sw.js` 里的 `guide-1` 加一，让老访客拿到新版本
+3. 把 `sw.js` 第二行的版本号加一，让老访客拿到新版本
 
 | 文件 | 内容 |
 | --- | --- |

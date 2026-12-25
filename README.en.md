@@ -41,7 +41,7 @@ Then open http://localhost:8000
 
 1. Edit the files in `src/`. The page is `template.html`, and the floor plans are in `data.js`
 2. Run `python3 build.py` to regenerate `index.html`
-3. Raise `guide-1` in `sw.js` so returning visitors get the new version
+3. Raise the version number at the top of `sw.js` so returning visitors get the new version
 
 To test, run `pip install playwright && playwright install chromium`, then `python3 tests/test_site.py`. It checks both languages and confirms that every open gallery can be reached, including by elevator only.
 

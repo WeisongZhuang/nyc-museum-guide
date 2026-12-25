@@ -46,6 +46,7 @@ header{display:flex;gap:8px;align-items:center;padding:8px 12px;background:var(-
 #ov{position:fixed;inset:0;z-index:5;background:var(--bg);overflow:auto;padding:16px}
 #ov img{display:block;width:100%;max-height:62vh;object-fit:contain;background:var(--soft);border-radius:12px}
 .big{font:700 clamp(30px,9vw,46px)/1.2 system-ui,sans-serif;margin:18px 0}
+#no3d{position:absolute;inset:80px 64px 64px 16px;display:grid;place-items:center;text-align:center;color:#fff}
 #lang{flex:none;min-width:46px;padding:8px;background:#0a2a31;color:#fff;font-weight:700}
 .chips{display:flex;gap:8px;overflow-x:auto;margin:8px -16px 0;padding:0 16px 4px;scrollbar-width:none}.chips>*{flex:none}
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}.four button{padding:8px 2px}
@@ -110,6 +111,7 @@ const _=(z,e)=>EN?e:z,tr=s=>EN?TE[s]??s:s,pl=(n,a)=>n+' '+a+(n==1?'':'s'),AI=()=
 function words(){document.documentElement.lang=_('zh-CN','en');document.title=_('展厅领航','Gallery Guide: The Met and MoMA');
   const q=$('q'),A=(i,z,e)=>$(i).setAttribute('aria-label',_(z,e));q.placeholder=_('搜画家作品','Search');A('q','搜索画家、作品、展厅号或厕所','Search artists, works, gallery numbers or restrooms');
   $('m-met').textContent=_('大都会','Met');$('lang').textContent=_('EN','中文');$('lang').lang=_('en','zh');A('lang','Switch to English','切换到中文');$('zm').textContent=_('我','Me');
+  if($('no3d'))$('no3d').textContent=_('这台设备显示不了立体地图。搜索和文字带路照常可用。','This device cannot show the 3D map. Search and written directions still work.');
   A('mus','选择博物馆','Choose a museum');A('zi','放大','Zoom in');A('zo','缩小','Zoom out');A('zm','回到我的位置','Back to my position');A('fl','选择楼层','Choose a floor');A('grab','展开或收起面板','Expand or collapse the panel')}
 words();
 const isNum=s=>/^\d/.test(s);
@@ -230,7 +232,7 @@ const an=n=>n&&(EN?n:zhOf(n)||n)||'',ti=w=>EN?w.t:w.z||w.t,of=x=>EN?TE[x]||x:zhO
 // 年代写成中文；有认不出的词就保留原文
 const dz=y=>{if(EN||!y)return y;const C={early:'初',mid:'中期',late:'末'},t=y.replace(/\s*\bCE\b/g,'').replace(/\b(early|mid|late)[- ]+(\d+)(?:st|nd|rd|th)(?: cen\w*)?/gi,(m,a,b)=>b+' 世纪'+C[a.toLowerCase()]).replace(/\b(first|second) half (?:of the )?(\d+)(?:st|nd|rd|th)(?: cen\w*)?/gi,(m,a,b)=>b+(/f/i.test(a[0])?' 世纪上半叶':' 世纪下半叶')).replace(/\b(first|second|third|last) quarter (?:of the )?(\d+)(?:st|nd|rd|th)(?: cen\w*)?/gi,(m,a,b)=>b+' 世纪第'+{first:'一',second:'二',third:'三',last:'四'}[a.toLowerCase()]+'个 25 年').replace(/(\d+)(?:st|nd|rd|th)(?=[–-])/g,'$1').replace(/(\d+)(?:st|nd|rd|th) cen\w*/gi,'$1 世纪').replace(/\b(early|mid|late)[- ]+(\d{4})s/gi,(m,a,b)=>b+' 年代'+C[a.toLowerCase()]).replace(/(\d{4})s\b/g,'$1 年代')
   .replace(/(\d[\d–\-/ 世纪初中期末上下半叶]*?)\s*(?:BCE|B\.C\.)/g,'公元前 $1').replace(/\bca\.\s*/gi,'约 ').replace(/\b(probably|possibly|perhaps)\b ?/gi,'可能').replace(/\bmodeled ?/gi,'塑于 ').replace(/\bcast ?/gi,'铸于 ').replace(/\bcarved ?/gi,'刻于 ').replace(/\bprinted ?/gi,'印于 ').replace(/\bwoven ?/gi,'织于 ').replace(/\bdesigned ?/gi,'设计于 ').replace(/\bdat(?:ed|able to) ?/gi,'纪年 ').replace(/\bspring\/summer ?/gi,'春夏 ').replace(/\bfall\/winter ?/gi,'秋冬 ').replace(/\bbefore (\S+)/gi,'$1 之前').replace(/\bafter (\S+)/gi,'$1 之后').replace(/\bby (\S+)/gi,'不晚于 $1').replace(/ or later/g,' 或更晚').replace(/ and later/g,' 及以后').replace(/ or /g,' 或 ').replace(/; ?/g,'；').replace(/, ?/g,'，').replace(/ {2,}/g,' ').trim();return/[a-z]{2,}/i.test(t.replace(/\bA[HD]\b/g,''))?y:t};
-const yr=w=>[dz(w.y),w.q2&&tr(w.q2)].filter(Boolean).join(_('，',', '));
+const yr=w=>[dz((w.y||'').replace(/[,;\s]+$/,'')).replace('约 公元前','约公元前'),w.q2&&tr(w.q2)].filter(Boolean).join(_('，',', '));
 const place=w=>EN?(w.r?`${nm(ALL[w.k],w.r)}, ${flName(ALL[w.k],w.r.f)}${w.r.closed?', gallery closed now':''}`:/^层/.test(w.g)?`Floor ${w.g.slice(1)}, exact spot not published`:`Location ${w.g} is not on this map. Please ask staff`):w.r?`${nm(ALL[w.k],w.r)}，${flName(ALL[w.k],w.r.f)}${w.r.closed?'，展厅目前关闭':''}`:/^层/.test(w.g)?`${w.g.slice(1)} 楼，具体位置看现场`:`编号 ${w.g}，地图上没有标，请问工作人员`;
 const thumb=w=>w.p?`<button class="th" data-im="${w.i}" aria-label="${_('放大看','Enlarge')} ${esc(ti(w))}"><img class="pic2" src="s/${w.o}.webp" alt="" width="76" height="76" loading="lazy" decoding="async"></button>`:`<span class="num">${w.r&&lab(ALL[w.k],w.r).length<6?esc(lab(ALL[w.k],w.r)):/^\d+$/.test(w.g)?w.g:'·'}</span>`;
 const wrow=(w,by)=>`<div class="wk ${seen.has(wid(w))?'done':''}">${thumb(w)}<button class="it" data-wk="${w.i}">${w.m==2?`<span class="bdg">${_('名作','Famous')} </span>`:w.m==1?`<span class="bdg">${_('馆方重点','Highlight')} </span>`:''}${esc(ti(w))}${w.n>1?_(`（${w.n} 件）`,` (${w.n} pieces)`):''}<small>${esc([by&&an(w.a[0]),!EN&&w.z&&w.t,yr(w)].filter(Boolean).join(' · '))}</small><small>${seen.has(wid(w))?_('看过了','Seen')+' · ':''}${esc(place(w))}</small></button><span class="sd"><button class="sv" data-sv="${w.i}" aria-pressed="${want.has(wid(w))}">${want.has(wid(w))?_('已加入','Saved'):_('想看','Save')}</button>${w.p?'':`<a href="${src(w)}" target="_blank" rel="noopener" aria-label="${_('在馆方网站看图片：','See it on the museum website: ')}${esc(ti(w))}">${_('看图','Image')}</a>`}</span></div>`;
@@ -250,7 +252,7 @@ let M,st={},floor,stack=false,rt=null,si=0,view='',noStairs=false,photo=null;
 const startOf=(M,r)=>({room:r,x:r.cx,y:r.cy});
 /* ---------- 三维场景 ---------- */
 let G3=null;
-try{G3=scene()}catch(e){$('tag').textContent=_('这台设备打不开立体图，文字导航仍可使用','3D is not available on this device. Written directions still work')}
+try{G3=scene()}catch(e){const p=document.createElement('p');p.id='no3d';$('map').append(p);words()}
 function scene(){
   const T=THREE,el=$('map'),ren=new T.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,matchMedia('(pointer:coarse)').matches?1.5:2));el.prepend(ren.domElement);
   const sc=new T.Scene();sc.background=new T.Color('#0f3a43');
